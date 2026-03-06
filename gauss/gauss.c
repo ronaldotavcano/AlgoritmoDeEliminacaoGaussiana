@@ -17,15 +17,12 @@ void hello(){
 
 int askMatrixSize(){
     setlocale(LC_ALL, "Portuguese");
-    int rows_size;
-    int columns_size;
+    int size;   
     printf("\n\nPara que o algoritmo funcione a matriz deve ser quadrada.");
     printf("\nDigite a quantidade de linhas que sua matriz tera: ");
-    scanf("%d", &rows_size);
-    columns_size = rows_size;
-    printf("Matriz de tamanho %dx%d criada com sucesso! \n", rows_size, columns_size);
+    scanf("%d", &size);
     
-    return rows_size;
+    return size;
 }
 
 Matrix createMatrix(int size){
@@ -75,7 +72,9 @@ Matrix subMatrix(Matrix *m, int col){
         sub->data[ci] = malloc(newSize * sizeof(int));
         cj = 0;
         for(j = 0; j < m->columns; j++){
-            if(j == col) continue;
+            if(j == col){
+                continue;
+            } 
             sub->data[ci][cj] = m->data[i][j];
             cj++;
         }
@@ -149,7 +148,7 @@ int main(){
         showMatrix(&m);
     }
 
-    printf("\n\nAuthor: Ronaldo Tavares Cano.");
+    printf("\n\n             Author: Ronaldo Tavares Cano.");
     printf("\n***********************FIM*************************");
     return 0;
 }
