@@ -19,8 +19,15 @@ int askMatrixSize(){
     setlocale(LC_ALL, "Portuguese");
     int size;   
     printf("\n\nPara que o algoritmo funcione a matriz deve ser quadrada.");
-    printf("\nDigite a quantidade de linhas que sua matriz tera: ");
-    scanf("%d", &size);
+    
+    do {
+        printf("\nDigite a quantidade de linhas que sua matriz tera: ");
+        scanf("%d", &size);
+
+        if (size <= 0) {
+            printf("Erro: o tamanho da matriz deve ser maior que zero. Tente novamente.\n");
+        }
+    } while (size <= 0);
     
     return size;
 }
